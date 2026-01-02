@@ -1,26 +1,40 @@
-FROM node:14
+# ===== Stage 1: Build app =====
+FROM node:20-alpine AS builder
 
-# Create app directory
-WORKDIR /usr/src/app
+# Tạo thư mục làm việc
+WORKDIR /app
 
-# Install app dependencies
-# A wildcard is used to ensure both package.json AND package-lock.json are copied
-# where available (npm@5+)
+# Copy file cấu hình và package
 COPY package*.json ./
 
-RUN rm /usr/local/bin/yarn
-RUN rm /usr/local/bin/yarnpkg && npm install -g yarn
+# Cài dependencies
+RUN npm ci --silent
 
-RUN yarn install
-# If you are building your code for production
-# Bundle app source
+# Copy toàn bộ mã nguồn
 COPY . .
 
-# RUN npm ci --only=production
-RUN yarn build
-
-EXPOSE 1337
-
-CMD [ "yarn", "start" ]
+# Build Next.js (tạo .next hoặc dist nếu bạn dùng distDir)
+RUN npm run build
 
 
+# ===== Stage 2: Run app (standalone mode) =====
+FROM node:20-alpine AS runner
+
+WORKDIR /app
+
+# Copy output standalone + static + public
+# Nếu bạn có `output: 'standalone'` trong next.config.mjs thì Next.js tạo thư mục này
+COPY --from=builder /app/.next/standalone ./
+COPY --from=builder /app/.next/static ./.next/static
+COPY --from=builder /app/public ./public
+RUN echo "Hello World" > ./public/hello.txt
+
+# Thiết lập môi trường
+ENV NODE_ENV=development
+ENV PORT=3000
+
+# Mở cổng ứng dụng
+EXPOSE 3000
+
+# Lệnh chạy server standalone
+CMD ["node", "server.js"]
