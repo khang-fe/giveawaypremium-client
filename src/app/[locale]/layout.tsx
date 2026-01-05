@@ -11,7 +11,7 @@ import { ThemeProvider } from '@/context/ThemeProvider';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import 'reactflow/dist/style.css';
 import { ReactFlowProvider } from '@xyflow/react';
-import { Header } from '@/components/Header';
+import Header from '@/components/Header';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -43,7 +43,7 @@ export default async function RootLayout({
                   disableTransitionOnChange
                 >
                   <Header />
-                  <div className="mt-[68px] !z-99 flex min-h-[calc(100vh-70px)]">
+                  <div className="pt-[130px] !z-99 flex min-h-[calc(100vh-130px)]">
                     {/* <AppSidebar locale={locale} /> */}
                     <main className="relative w-full flex justify-center align-top">
                       {children}
