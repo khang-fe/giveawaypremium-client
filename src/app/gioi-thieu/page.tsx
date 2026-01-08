@@ -162,7 +162,7 @@ export default function AboutUsPage() {
   }, []);
 
   return (
-    <div className="min-h-screen mx-auto">
+    <div className="min-h-screen mx-auto gioi-thieu-page">
       {/* Phần giới thiệu chính - tương ứng .box-content-introduce */}
       <section className="py-16 md:py-24 ">
         <div className="mx-auto px-5">
@@ -323,6 +323,38 @@ export default function AboutUsPage() {
             />
           </div>
         </div>
+      </div>
+
+      <div className="footer-aboutus">
+        <div className="flex mb-[20px]">
+          <Image
+            alt="marker"
+            width={15}
+            height={20}
+            objectFit="contain"
+            src={'/images/Icon/marker.png'}
+            className="icon-footer mr-[10px]"
+          />
+          <span>
+            {`1 Phó Đức Chính, Phường Nguyễn Thái Bình, Quận 1, Hồ Chí Minh. \n( Ngoài ra chúng tôi còn có chi nhánh ở Phú Nhuận )`}
+          </span>
+        </div>
+
+        <div className="flex mb-[10px]">
+          <Image
+            alt="phone"
+            width={18}
+            height={20}
+            objectFit="contain"
+            src={'/images/Icon/phone.png'}
+            className="icon-footer mr-[10px] h-[20px]"
+          />
+          <a href="tel:0703334443" className="hover:text-gray-500">
+            0703334443
+          </a>
+        </div>
+
+        <div className="line-footer" />
       </div>
     </div>
   );
