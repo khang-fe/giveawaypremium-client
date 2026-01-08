@@ -1,0 +1,39 @@
+.main-content {
+  //   height: 100vh;
+  padding: 40px 40px !important;
+  @media screen and (max-width: 767px) {
+    padding: 35px 20px 35px 20px !important;
+  }
+
+  &.full-height {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    @media screen and (max-width: 767px) {
+      min-height: unset;
+    }
+  }
+
+  &.haft-height {
+    min-height: 50vh;
+
+    // @media screen and (max-width: 767px) {
+    //   min-height: unset;
+    // }
+  }
+
+  &.radius-bottom {
+    // border-bottom-left-radius: 30px;
+    // border-bottom-right-radius: 30px;
+  }
+}
+
+.image-gallery-thumbnails-container {
+  width: 100vw !important;
+}
+
+.image-gallery-thumbnails-wrapper {
+  width: 100vw !important;
+}
