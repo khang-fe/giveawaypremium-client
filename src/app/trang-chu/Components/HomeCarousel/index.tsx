@@ -139,7 +139,8 @@ export default function HomeCarousel() {
             setApi={setApi}
             plugins={[
               Autoplay({
-                delay: 2000,
+                delay: 3000,
+                stopOnInteraction: true,
               }),
             ]}
           >
@@ -213,8 +214,8 @@ export default function HomeCarousel() {
         {/* Left Sidebar */}
         <div
           className={cn(
-            'absolute left-0 top-24 -rotate-90 origin-bottom-left translate-x-[-100px] transition-all duration-1000',
-            showSidebar && 'translate-x-0 rotate-[-90deg]'
+            'absolute left-0 top-[170px] -rotate-90 origin-bottom-left translate-x-[-100px] transition-all duration-1000',
+            showSidebar && 'translate-x-[35px] rotate-[-90deg]'
           )}
         >
           <span className="text-base font-medium tracking-widest">
@@ -226,7 +227,7 @@ export default function HomeCarousel() {
         <div
           className={cn(
             'absolute right-0 bottom-32 rotate-90 origin-top-right translate-x-[100px] transition-all duration-1000',
-            showSidebar && 'translate-x-0 rotate-90'
+            showSidebar && 'translate-x-[-15px] rotate-90'
           )}
         >
           <span className="text-base font-medium tracking-widest">PREMIUM</span>
@@ -258,7 +259,7 @@ export default function HomeCarousel() {
                   <h1
                     onClick={() => handleNavigate(slide.route)}
                     className={cn(
-                      'uppercase font-medium text-black transition-opacity duration-800',
+                      'uppercase font-bold !text-3xl md:!text-5xl  text-gray-700 transition-opacity duration-800',
                       slide.mobileSize,
                       isHideText && 'opacity-0'
                     )}

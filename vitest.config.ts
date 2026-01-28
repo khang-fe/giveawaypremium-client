@@ -10,9 +10,9 @@ export default defineConfig({
   test: {
     globals: true, // để dùng expect, describe mà không cần import
     environment: 'jsdom',
-    coverage: {
-      reporter: ['text', 'json', 'html'],
-    },
+    // coverage: {
+    //   reporter: ['text', 'json', 'html'],
+    // },
     setupFiles: './vitest.setup.ts',
   },
 });

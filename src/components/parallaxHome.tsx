@@ -31,7 +31,7 @@ const ParallaxHome = () => {
         elem.style.transition = 'all 1s';
         elem.style.opacity = '1';
       }
-    }, 1000);
+    }, 800);
   }, []);
 
   return <div id="parallax" />;

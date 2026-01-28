@@ -37,14 +37,14 @@ export default function Header() {
           <Image
             src={logoWhite}
             alt="Logo"
-            width={18}
-            height={18}
+            width={20}
+            height={20}
             className="object-contain"
           />
           <Image
             src={giveawayText}
             alt="Giveaway Premium"
-            width={60}
+            width={65}
             height={30}
             className="object-contain"
           />
@@ -57,13 +57,13 @@ export default function Header() {
               key={item.href}
               href={item.href}
               className={cn(
-                'text-black text-sm font-medium relative transition-all hover:text-gray-400 hover:underline',
-                pathname === item.href && 'text-black underline'
+                'text-black text-sm font-medium relative transition-all hover:text-gray-400',
+                pathname === item.href && 'text-black'
               )}
             >
               {item.label}
               {pathname === item.href && (
-                <span className="absolute -bottom-2 left-0 w-full h-0.5 bg-white" />
+                <span className="absolute -bottom-2 left-0 w-full h-0.5 !bg-gray-500" />
               )}
             </Link>
           ))}
@@ -75,14 +75,14 @@ export default function Header() {
             <Button
               variant="ghost"
               size="icon"
-              className="text-white hover:bg-white/10"
+              className="text-black hover:bg-black/10 mr-2"
             >
               <Menu className="h-8 w-8" />
             </Button>
           </SheetTrigger>
           <SheetContent
             side="right"
-            className="w-full bg-gradient-to-b from-black to-gray-900 border-l-0"
+            className="w-full bg-gradient-to-b bg-white border-l-0"
           >
             <div className="flex flex-col items-center justify-center h-full gap-12">
               {navItems.map(item => (
@@ -92,10 +92,10 @@ export default function Header() {
                   onClick={() => setOpen(false)}
                   className={cn(
                     'text-5xl font-bold transition-all hover:text-gray-400',
-                    pathname === item.href ? 'text-white' : 'text-white/70'
+                    pathname === item.href ? 'text-black' : 'text-gray-700/70'
                   )}
                 >
-                  {item.label}
+                  {pathname === item.href ? `${item.label}` : item.label}
                 </Link>
               ))}
             </div>
